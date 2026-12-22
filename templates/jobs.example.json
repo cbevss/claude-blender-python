@@ -1,0 +1,18 @@
+{
+  "defaults": {"factory_startup": true, "autoexec": false, "timeout_s": 900},
+  "jobs": [
+    {
+      "id": "build",
+      "script": "build_shot.py",
+      "args": ["--out", "{out_dir}/shot.blend"],
+      "expect": ["shot.blend"]
+    },
+    {
+      "id": "frames",
+      "register": "register.py",
+      "blend": "{out_dir}/shot.blend",
+      "frames": "1-24",
+      "output": "frames/shot_####"
+    }
+  ]
+}

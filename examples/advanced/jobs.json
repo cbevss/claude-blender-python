@@ -1,0 +1,26 @@
+{
+  "defaults": {"factory_startup": true, "autoexec": false, "timeout_s": 1200},
+  "jobs": [
+    {
+      "id": "build",
+      "script": "build_shot.py",
+      "args": ["--out", "{out_dir}/shot.blend"],
+      "expect": ["shot.blend"]
+    },
+    {
+      "id": "verify",
+      "register": "register.py",
+      "blend": "{out_dir}/shot.blend",
+      "script": "verify.py",
+      "args": ["--report", "{out_dir}/checks.json"],
+      "expect": ["checks.json"]
+    },
+    {
+      "id": "frames",
+      "register": "register.py",
+      "blend": "{out_dir}/shot.blend",
+      "frames": "1-24",
+      "output": "frames/shot_####"
+    }
+  ]
+}

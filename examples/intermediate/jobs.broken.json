@@ -1,0 +1,5 @@
+{
+  "jobs": [
+    {"id": "silent-failure", "script": "broken_handler.py", "args": ["{out_dir}/frame.png"], "expect": ["frame.png"]}
+  ]
+}

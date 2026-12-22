@@ -1,0 +1,250 @@
+{
+ "$comment": "Names that changed between Blender 4.2 LTS and 5.3, plus ones pipelines depend on.",
+ "entries": [
+  {
+   "id": "slotted_actions",
+   "kind": "property",
+   "target": "Action.slots"
+  },
+  {
+   "id": "action_slot",
+   "kind": "property",
+   "target": "AnimData.action_slot"
+  },
+  {
+   "id": "legacy_action_fcurves",
+   "kind": "property",
+   "target": "Action.fcurves"
+  },
+  {
+   "id": "legacy_action_groups",
+   "kind": "property",
+   "target": "Action.groups"
+  },
+  {
+   "id": "temp_override",
+   "kind": "function",
+   "target": "Context.temp_override"
+  },
+  {
+   "id": "evaluated_depsgraph",
+   "kind": "function",
+   "target": "Context.evaluated_depsgraph_get"
+  },
+  {
+   "id": "to_mesh",
+   "kind": "function",
+   "target": "Object.to_mesh"
+  },
+  {
+   "id": "new_from_object",
+   "kind": "function",
+   "target": "BlendDataMeshes.new_from_object"
+  },
+  {
+   "id": "batch_remove",
+   "kind": "function",
+   "target": "BlendData.batch_remove"
+  },
+  {
+   "id": "all_ids",
+   "kind": "property",
+   "target": "BlendData.all_ids"
+  },
+  {
+   "id": "scene_node_tree",
+   "kind": "property",
+   "target": "Scene.node_tree"
+  },
+  {
+   "id": "compositing_node_group",
+   "kind": "property",
+   "target": "Scene.compositing_node_group"
+  },
+  {
+   "id": "compositor_effects",
+   "kind": "property",
+   "target": "Scene.compositor_effects"
+  },
+  {
+   "id": "scene_use_nodes",
+   "kind": "property",
+   "target": "Scene.use_nodes"
+  },
+  {
+   "id": "material_use_nodes",
+   "kind": "property",
+   "target": "Material.use_nodes"
+  },
+  {
+   "id": "media_type",
+   "kind": "property",
+   "target": "ImageFormatSettings.media_type"
+  },
+  {
+   "id": "light_exposure",
+   "kind": "property",
+   "target": "Light.exposure"
+  },
+  {
+   "id": "light_normalize",
+   "kind": "property",
+   "target": "Light.normalize"
+  },
+  {
+   "id": "light_temperature",
+   "kind": "property",
+   "target": "Light.temperature"
+  },
+  {
+   "id": "interop_id",
+   "kind": "property",
+   "target": "ColorManagedInputColorspaceSettings.interop_id"
+  },
+  {
+   "id": "nodes_modifier_properties",
+   "kind": "property",
+   "target": "NodesModifier.properties"
+  },
+  {
+   "id": "sequence_type",
+   "kind": "type",
+   "target": "Sequence"
+  },
+  {
+   "id": "strip_type",
+   "kind": "type",
+   "target": "Strip"
+  },
+  {
+   "id": "gpencil_stroke_type",
+   "kind": "type",
+   "target": "GPencilStroke"
+  },
+  {
+   "id": "annotation_type",
+   "kind": "type",
+   "target": "Annotation"
+  },
+  {
+   "id": "asset_handle_type",
+   "kind": "type",
+   "target": "AssetHandle"
+  },
+  {
+   "id": "eevee_id",
+   "kind": "assign",
+   "target": "render.engine",
+   "value": "BLENDER_EEVEE"
+  },
+  {
+   "id": "eevee_next_id",
+   "kind": "assign",
+   "target": "render.engine",
+   "value": "BLENDER_EEVEE_NEXT"
+  },
+  {
+   "id": "cycles_engine",
+   "kind": "assign",
+   "target": "render.engine",
+   "value": "CYCLES"
+  },
+  {
+   "id": "workbench_engine",
+   "kind": "assign",
+   "target": "render.engine",
+   "value": "BLENDER_WORKBENCH"
+  },
+  {
+   "id": "agx_view",
+   "kind": "assign",
+   "target": "view_settings.view_transform",
+   "value": "AgX"
+  },
+  {
+   "id": "gltf_export",
+   "kind": "operator",
+   "target": "export_scene.gltf"
+  },
+  {
+   "id": "usd_export",
+   "kind": "operator",
+   "target": "wm.usd_export"
+  },
+  {
+   "id": "alembic_export",
+   "kind": "operator",
+   "target": "wm.alembic_export"
+  },
+  {
+   "id": "obj_export",
+   "kind": "operator",
+   "target": "wm.obj_export"
+  },
+  {
+   "id": "obj_export_legacy",
+   "kind": "operator",
+   "target": "export_scene.obj"
+  },
+  {
+   "id": "object_join",
+   "kind": "operator",
+   "target": "object.join"
+  },
+  {
+   "id": "made_up_operator",
+   "kind": "operator",
+   "target": "object.no_such_operator"
+  },
+  {
+   "id": "handler_exit_pre",
+   "kind": "attribute",
+   "target": "app.handlers.exit_pre"
+  },
+  {
+   "id": "handler_persistent",
+   "kind": "attribute",
+   "target": "app.handlers.persistent"
+  },
+  {
+   "id": "app_cachedir",
+   "kind": "attribute",
+   "target": "app.cachedir"
+  },
+  {
+   "id": "driver_namespace",
+   "kind": "attribute",
+   "target": "app.driver_namespace"
+  },
+  {
+   "id": "path_abspath",
+   "kind": "attribute",
+   "target": "path.abspath"
+  },
+  {
+   "id": "bgl_module",
+   "kind": "module",
+   "target": "bgl"
+  },
+  {
+   "id": "numpy_module",
+   "kind": "module",
+   "target": "numpy"
+  },
+  {
+   "id": "bmesh_module",
+   "kind": "module",
+   "target": "bmesh"
+  },
+  {
+   "id": "openexr_module",
+   "kind": "module",
+   "target": "OpenEXR"
+  },
+  {
+   "id": "otio_module",
+   "kind": "module",
+   "target": "opentimelineio"
+  }
+ ]
+}

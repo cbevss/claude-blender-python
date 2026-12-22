@@ -1,0 +1,19 @@
+{
+  "engine": "CYCLES",
+  "resolution": [640, 360],
+  "fps": 24,
+  "frames": [1, 24],
+  "samples": 48,
+  "denoise": true,
+  "seed": 7,
+  "view_transform": "AgX",
+  "look": "None",
+  "world": {"color": "#1c1e22", "strength": 1.0},
+  "camera": {"location": [4.6, -6.2, 4.0], "target": [0.0, 0.0, 0.45], "lens": 48.0},
+  "lights": [
+    {"name": "Key", "location": [-3.0, -3.0, 4.5], "power": 350.0, "size": 2.0},
+    {"name": "Fill", "location": [4.0, -2.0, 1.5], "power": 60.0, "size": 3.0},
+    {"name": "Rim", "location": [2.0, 3.5, 3.0], "power": 260.0, "size": 0.8}
+  ],
+  "ground": {"size": 40.0, "color": "#55585d", "roughness": 0.65}
+}

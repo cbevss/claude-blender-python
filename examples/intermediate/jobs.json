@@ -1,0 +1,9 @@
+{
+  "defaults": {"factory_startup": true, "timeout_s": 600, "script": "variant.py"},
+  "jobs": [
+    {"id": "harbour", "args": ["--body", "#1f6f8b", "--out", "{out_dir}/{id}.png"], "expect": ["{id}.png"]},
+    {"id": "ember", "args": ["--body", "#b4432f", "--trim", "#d8b46a", "--out", "{out_dir}/{id}.png"], "expect": ["{id}.png"]},
+    {"id": "moss", "args": ["--body", "#566b45", "--out", "{out_dir}/{id}.png"], "expect": ["{id}.png"]},
+    {"id": "chalk", "args": ["--body", "#d8d4ca", "--trim", "#2b2d33", "--metallic-trim", "0.0", "--out", "{out_dir}/{id}.png"], "expect": ["{id}.png"]}
+  ]
+}

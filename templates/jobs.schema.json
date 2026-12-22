@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "batch_render.py job file",
+  "type": "object",
+  "required": [
+    "jobs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "defaults": {
+      "$ref": "#/$defs/settings"
+    },
+    "jobs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/job"
+      }
+    }
+  },
+  "$defs": {
+    "settings": {
+      "type": "object",
+      "properties": {
+        "factory_startup": {
+          "type": "boolean",
+          "description": "ignore the user's startup file and preferences (default true)"
+        },
+        "autoexec": {
+          "type": "boolean",
+          "description": "true passes -y; only for .blend files you trust (default false, -Y)"
+        },
+        "timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "seconds before the job is killed (default 1800)"
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "extension": {
+          "type": "string",
+          "description": "extension of rendered frames (default .png)"
+        },
+        "script": {
+          "type": "string"
+        },
+        "register": {
+          "type": "string"
+        },
+        "blend": {
+          "type": "string"
+        }
+      }
+    },
+    "job": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "script": {
+          "type": "string",
+          "description": "Python run after the .blend has loaded; relative to the job file"
+        },
+        "register": {
+          "type": "string",
+          "description": "Python run before the .blend loads (handlers, driver functions)"
+        },
+        "blend": {
+          "type": "string",
+          "description": "file to open; may use {out_dir}"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "arguments after --; {id}, {job_dir}, {out_dir} are replaced"
+        },
+        "frames": {
+          "type": "string",
+          "description": "for example 1-24 or 1,12,24"
+        },
+        "output": {
+          "type": "string",
+          "description": "frame pattern relative to the output folder, # marks digits"
+        },
+        "extension": {
+          "type": "string"
+        },
+        "expect": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "files the job must write, relative to the output folder"
+        },
+        "factory_startup": {
+          "type": "boolean"
+        },
+        "autoexec": {
+          "type": "boolean"
+        },
+        "timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "dependentRequired": {
+        "frames": [
+          "output"
+        ]
+      }
+    }
+  },
+  "if": {
+    "required": [
+      "defaults"
+    ],
+    "properties": {
+      "defaults": {
+        "required": [
+          "script"
+        ]
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "jobs": {
+        "items": {
+          "anyOf": [
+            {
+              "required": [
+                "script"
+              ]
+            },
+            {
+              "required": [
+                "blend",
+                "frames"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
